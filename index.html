@@ -611,13 +611,15 @@
             <div class="portfolio-sync">
                 <div style="margin-bottom: 10px;">
                     <strong>Total Portfolio Value:</strong>
-                    <div class="portfolio-value" id="portfolioValue">$2,209.62</div>
+                    <div class="portfolio-value" id="portfolioValue">$0.00</div>
+                    <label for="portfolioInput" style="display: block; margin-top: 10px;">Update value ($)</label>
+                    <input type="number" id="portfolioInput" min="0" step="0.01" placeholder="0.00" onchange="savePortfolio()">
                 </div>
                 <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 6px; border-left: 4px solid #667eea;">
                     <strong>Net Worth Calculation:</strong><br>
-                    Portfolio: <span id="netWorthPortfolio">$2,209.62</span><br>
+                    Portfolio: <span id="netWorthPortfolio">$0.00</span><br>
                     Cash (Current): <span id="netWorthCash">$0</span><br>
-                    <strong style="font-size: 1.2em; color: #667eea;">Total Net Worth: <span id="totalNetWorth">$2,209.62</span></strong>
+                    <strong style="font-size: 1.2em; color: #667eea;">Total Net Worth: <span id="totalNetWorth">$0.00</span></strong>
                 </div>
             </div>
         </div>
@@ -687,6 +689,12 @@
 
             showStatus('Transaction added! ✅', true);
             loadData();
+            updateDashboard();
+        }
+
+        function savePortfolio() {
+            const value = parseFloat(document.getElementById('portfolioInput').value);
+            localStorage.setItem('portfolioValue', value > 0 ? value : 0);
             updateDashboard();
         }
 
@@ -858,7 +866,9 @@
             document.getElementById('incomeGoalStatus').textContent = '$' + income.toFixed(2);
 
             // Net worth
-            const portfolioValue = 2209.62; // From briefing
+            const portfolioValue = parseFloat(localStorage.getItem('portfolioValue')) || 0;
+            const portfolioInput = document.getElementById('portfolioInput');
+            if (document.activeElement !== portfolioInput) portfolioInput.value = portfolioValue || '';
             document.getElementById('portfolioValue').textContent = '$' + portfolioValue.toFixed(2);
             document.getElementById('netWorthPortfolio').textContent = '$' + portfolioValue.toFixed(2);
             document.getElementById('netWorthCash').textContent = '$' + income.toFixed(2);
@@ -901,6 +911,7 @@
         function clearAllData() {
             if (confirm('⚠️ This will delete ALL transaction data. Are you sure?')) {
                 localStorage.removeItem('financeData');
+                localStorage.removeItem('portfolioValue');
                 loadData();
                 updateDashboard();
                 showStatus('All data cleared', true);
