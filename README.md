@@ -2,6 +2,27 @@
 
 Private personal finance dashboard. All data stored locally in your browser.
 
+<p align="center">
+  <img src="docs/media/demo.gif" alt="Adding a grocery expense and watching the monthly totals update" width="820">
+</p>
+
+*The numbers are made-up sample data.*
+
+One HTML file. No account, no server, no build step, and no bank login to hand over.
+
+- Income, spending, net, and savings rate for the month
+- Breakdown by category, plus income streams
+- Budget status and a trip fund goal
+- CSV export
+
+## Try it in 10 seconds
+
+```bash
+git clone https://github.com/xandermckie/finance-tracker.git
+```
+
+Open `index.html` in a browser. That is the whole install.
+
 ## Deploy to Netlify
 
 1. Go to netlify.com
